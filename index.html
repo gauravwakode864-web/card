@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5fb">
+  <title>Gaurav Wakode | Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f5fb;
+      --card: rgba(255, 255, 255, .84);
+      --text: #171a2b;
+      --muted: #72778b;
+      --border: rgba(40, 45, 75, .1);
+      --badge: #f0efff;
+      --accent: #6958e8;
+      --accent-2: #a454d6;
+      --shadow: 0 24px 70px rgba(35, 32, 82, .12);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #10111a;
+      --card: rgba(26, 27, 42, .9);
+      --text: #f3f2fa;
+      --muted: #aaaabd;
+      --border: rgba(255, 255, 255, .1);
+      --badge: #29263e;
+      --accent: #a99aff;
+      --accent-2: #db8cf0;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(127, 103, 255, .16), transparent 34%),
+        radial-gradient(ellipse at 90% 85%, rgba(218, 112, 219, .13), transparent 34%),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    button, a { font: inherit; }
+
+    .card {
+      width: min(100%, 680px);
+      padding: clamp(24px, 6vw, 48px);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      animation: rise .65s ease both;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      margin: -8px -8px 14px;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .theme-toggle:hover { transform: translateY(-2px); background: var(--badge); }
+
+    .profile { text-align: center; }
+
+    .avatar-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 32px rgba(105, 88, 232, .3);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      border: 4px solid var(--card);
+      border-radius: 50%;
+      color: white;
+      background: linear-gradient(140deg, #332c68, #8f59b8);
+      font-size: 2rem;
+      font-weight: 750;
+      letter-spacing: -.06em;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3rem);
+      letter-spacing: -.06em;
+      line-height: 1.1;
+    }
+
+    .role { margin: 12px 0 8px; color: var(--muted); font-size: 1.08rem; }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .divider { height: 1px; margin: 30px 0; background: var(--border); }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      letter-spacing: -.02em;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--badge);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .skill:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      color: var(--text);
+      background: transparent;
+      text-decoration: none;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: var(--badge); }
+
+    .button.primary {
+      border: 0;
+      color: white;
+      background: linear-gradient(115deg, #6756e8, #a34fce);
+      box-shadow: 0 9px 22px rgba(105, 88, 232, .25);
+    }
+
+    .button.primary:hover { box-shadow: 0 12px 28px rgba(105, 88, 232, .36); }
+
+    .message {
+      min-height: 1.5em;
+      margin: 16px 0 0;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 650;
+    }
+
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 460px) {
+      body { padding: 18px 12px; }
+      .card { border-radius: 22px; }
+      .actions { flex-direction: column; }
+      .actions .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="topbar">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+        <span aria-hidden="true" id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+    </div>
+
+    <section class="profile" aria-labelledby="name">
+      <div class="avatar-wrap" aria-hidden="true">
+        <div class="avatar">GW</div>
+      </div>
+      <p class="eyebrow">Personal portfolio</p>
+      <h1 id="name">Gaurav Wakode</h1>
+      <p class="role">Aspiring Software Developer</p>
+      <p class="location"><span aria-hidden="true">📍</span> Pune, India</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section aria-labelledby="skillsHeading">
+      <h2 id="skillsHeading" style="text-align:center">Technical skills</h2>
+      <div class="skills">
+        <span class="skill">Java</span><span class="skill">Python</span>
+        <span class="skill">C</span><span class="skill">C++</span>
+        <span class="skill">HTML</span><span class="skill">CSS</span>
+        <span class="skill">JavaScript</span><span class="skill">React</span>
+        <span class="skill">SQL</span><span class="skill">MySQL</span>
+        <span class="skill">Git</span><span class="skill">GitHub</span>
+      </div>
+    </section>
+
+    <nav class="actions" aria-label="Contact and social links">
+      <a class="button" href="https://github.com/gauravwakode864-web" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="button" href="http://www.linkedin.com/in/gaurav-wakode-384a9b2b7" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="button" href="mailto:gauravwakode864@gmail.com">Email</a>
+      <a class="button" href="https://portfolio-six-self-6yf2zkhbls.vercel.app/">Portfolio</a>
+      <button class="button primary" id="welcomeButton" type="button">Say hello <span aria-hidden="true">✦</span></button>
+    </nav>
+    <p class="message" id="welcomeMessage" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+    const themeIcon = document.getElementById("themeIcon");
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      const isDark = theme === "dark";
+      themeLabel.textContent = isDark ? "Light mode" : "Dark mode";
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#10111a" : "#f4f5fb";
+    }
+
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (_) {}
+    setTheme(savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(nextTheme);
+      try { localStorage.setItem("portfolio-theme", nextTheme); } catch (_) {}
+    });
+
+    document.getElementById("welcomeButton").addEventListener("click", () => {
+      document.getElementById("welcomeMessage").textContent = "Welcome! Thanks for stopping by.";
+    });
+  </script>
+</body>
+</html>
